@@ -1,6 +1,11 @@
 import { createContext, createEffect, createMemo, createSignal, on, useContext } from "solid-js";
 import type { JSX } from "solid-js/jsx-runtime";
-import { applyBoldFormatting, nodesToString, parseHtml } from "#/src/lib/dom";
+import {
+  applyBoldFormatting,
+  isHtmlEffectivelyEmpty,
+  nodesToString,
+  parseHtml,
+} from "#/src/lib/dom";
 import { useAnkiFieldContext } from "./AnkiFieldsContext";
 import { useCardContext } from "./CardContext";
 import { useGeneralContext } from "./GeneralContext";
@@ -77,7 +82,9 @@ export function FieldGroupContextProvider(props: { children: JSX.Element }) {
     });
 
     const sentenceFieldWithoutGroup = Array.from(sentenceFieldDoc.body.childNodes).filter(
-      (el) => !(el as HTMLElement).dataset?.groupId,
+      (el) =>
+        !(el as HTMLElement).dataset?.groupId &&
+        isHtmlEffectivelyEmpty((el as HTMLElement).outerHTML),
     );
     const sentenceFieldWithoutGroupHtml = nodesToString(sentenceFieldWithoutGroup);
 
@@ -90,7 +97,11 @@ export function FieldGroupContextProvider(props: { children: JSX.Element }) {
 
     const sentenceTranslationFieldWithoutGroup = Array.from(
       sentenceTranslationFieldDoc.body.childNodes,
-    ).filter((el) => !(el as HTMLElement).dataset?.groupId);
+    ).filter(
+      (el) =>
+        !(el as HTMLElement).dataset?.groupId &&
+        isHtmlEffectivelyEmpty((el as HTMLElement).outerHTML),
+    );
     const sentenceTranslationFieldWithoutGroupHtml = nodesToString(
       sentenceTranslationFieldWithoutGroup,
     );
@@ -102,7 +113,9 @@ export function FieldGroupContextProvider(props: { children: JSX.Element }) {
     });
 
     const sentenceAudioFieldWithoutGroup = Array.from(sentenceAudioFieldDoc.body.childNodes).filter(
-      (el) => !(el as HTMLElement).dataset?.groupId,
+      (el) =>
+        !(el as HTMLElement).dataset?.groupId &&
+        isHtmlEffectivelyEmpty((el as HTMLElement).outerHTML),
     );
     const sentenceAudioFieldWithoutGroupHtml = nodesToString(sentenceAudioFieldWithoutGroup);
 
@@ -113,7 +126,9 @@ export function FieldGroupContextProvider(props: { children: JSX.Element }) {
     });
 
     const miscInfoFieldWithoutGroup = Array.from(miscInfoFieldDoc.body.childNodes).filter(
-      (el) => !(el as HTMLElement).dataset?.groupId,
+      (el) =>
+        !(el as HTMLElement).dataset?.groupId &&
+        isHtmlEffectivelyEmpty((el as HTMLElement).outerHTML),
     );
     const miscInfoFieldWithoutGroupHtml = nodesToString(miscInfoFieldWithoutGroup);
 
